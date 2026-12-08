@@ -10,6 +10,8 @@ from tensorflow.keras.utils import image_dataset_from_directory
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PASTA_TREINO = os.path.join(BASE_DIR, '../dados/train')
 PASTA_VALIDACAO = os.path.join(BASE_DIR, '../dados/val')
+PASTA_MODELOS = os.path.join(BASE_DIR, '../models')
+PASTA_GRAFICOS = os.path.join(BASE_DIR, '../assets/images/resultados')
 
 # -- CONFIGURAÇÕES GERAIS --
 IMG_SIZE = (128, 128)
@@ -253,6 +255,9 @@ def plotar_historico(history, nome_modelo, caminho_saida):
 
 
 # -- LOOP DE TREINAMENTO AUTOMATIZADO --
+os.makedirs(PASTA_MODELOS, exist_ok=True)
+os.makedirs(PASTA_GRAFICOS, exist_ok=True)
+
 for MODELO in LISTA_MODELOS:
     print(f"\n{'=' * 60}")
     print(f'INICIANDO PIPELINE DO MODELO: {MODELO.upper()}')
@@ -277,7 +282,7 @@ for MODELO in LISTA_MODELOS:
             monitor='val_loss', patience=5, restore_best_weights=True, verbose=1
         ),
         ModelCheckpoint(
-            filepath=os.path.join(BASE_DIR, f'melhor_modelo_{MODELO}.keras'),
+            filepath=os.path.join(PASTA_MODELOS, f'melhor_modelo_{MODELO}.keras'),
             monitor='val_loss',
             save_best_only=True,
             verbose=1,
@@ -291,7 +296,7 @@ for MODELO in LISTA_MODELOS:
 
     # Gráfico de desempenho individual salvo para cada arquitetura
     plotar_historico(
-        history, MODELO, os.path.join(BASE_DIR, f'grafico_{MODELO}.png')
+        history, MODELO, os.path.join(PASTA_GRAFICOS, f'grafico_{MODELO}.png')
     )
 
     print(f'\nTreinamento de {MODELO} concluído e modelo salvo com sucesso!')

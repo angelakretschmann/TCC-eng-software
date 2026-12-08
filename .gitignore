@@ -1,13 +1,12 @@
-# Datasets de treino e validação (imagens grandes)
+# Datasets e artefatos locais
 /dados/
 /val/
+/models/
+/results/
+/assets/images/resultados/matriz_confusao_*.png
 
-# Modelos treinados e resultados gerados
-/codigos/*.keras
-/codigos/matriz_confusao_*.png
-/codigos/tabela_comparativa_modelos.csv
-
-# Ambiente e configurações locais
+# Ambientes virtuais e configurações locais
+/.venv/
 /venv/
 /.idea/
 __pycache__/

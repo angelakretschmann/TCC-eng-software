@@ -9,13 +9,15 @@ from matplotlib.patches import Rectangle
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PASTA_VALIDACAO = os.path.join(BASE_DIR, '../dados/val')
+PASTA_MODELOS = os.path.join(BASE_DIR, '../models')
+PASTA_GRAFICOS = os.path.join(BASE_DIR, '../assets/images/resultados')
 
 # -- CONFIGURAÇÕES --
 LISTA_MODELOS_CAMINHOS = [
-    os.path.join(BASE_DIR, 'melhor_modelo_cnn_propria.keras'),
-    os.path.join(BASE_DIR, 'melhor_modelo_vgg16.keras'),
-    os.path.join(BASE_DIR, 'melhor_modelo_resnet50.keras'),
-    os.path.join(BASE_DIR, 'melhor_modelo_efficientnet.keras'),
+    os.path.join(PASTA_MODELOS, 'melhor_modelo_cnn_propria.keras'),
+    os.path.join(PASTA_MODELOS, 'melhor_modelo_vgg16.keras'),
+    os.path.join(PASTA_MODELOS, 'melhor_modelo_resnet50.keras'),
+    os.path.join(PASTA_MODELOS, 'melhor_modelo_efficientnet.keras'),
 ]
 
 IMG_SIZE = (128, 128)
@@ -268,7 +270,8 @@ def main():
 
         nome_img = f'matriz_confusao_{nome_modelo.lower()}.png'
         gerar_grafico(
-            cm, class_names, nome_modelo, os.path.join(BASE_DIR, nome_img)
+            cm, class_names, nome_modelo,
+            os.path.join(PASTA_GRAFICOS, nome_img)
         )
         print(f'\nGráfico salvo em: {nome_img}')
 
@@ -278,4 +281,6 @@ def main():
 
 
 if __name__ == '__main__':
+    os.makedirs(PASTA_GRAFICOS, exist_ok=True)
+
     main()

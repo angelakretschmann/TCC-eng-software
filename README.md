@@ -1,200 +1,122 @@
-# Detecção de malária em células sanguíneas usando CNNs
+# Detecção de malária em células sanguíneas com CNNs
 
-Projeto de Trabalho de Conclusão de Curso (TCC) para classificar imagens
-microscópicas de células sanguíneas como parasitadas ou não parasitadas e
-comparar o desempenho de diferentes arquiteturas de redes neurais
-convolucionais.
+Portfólio acadêmico do Bacharelado em Engenharia de Software da UNINTER. O
+curso e o Trabalho de Conclusão de Curso (TCC) estão em andamento. O projeto
+de TCC compara redes neurais convolucionais para classificar imagens
+microscópicas de células sanguíneas como parasitadas ou não parasitadas.
 
-## Status do Projeto
+> **Status acadêmico:** o TCC ainda não foi corrigido e não possui nota final.
 
-Os scripts necessários para treinamento, avaliação e comparação das arquiteturas encontram-se implementados. A execução experimental definitiva, com o treinamento completo dos modelos e a consolidação dos resultados, está em andamento. Os gráficos, métricas e tabelas finais serão incorporados ao repositório após a conclusão dessa etapa.
+## Projetos acadêmicos
 
-## Visão Geral do Projeto
+### Trabalho de Conclusão de Curso
 
-O projeto foi estruturado para realizar uma análise comparativa de quatro arquiteturas:
+O estudo implementa uma CNN própria e compara os resultados com VGG16, ResNet50
+e EfficientNet. O fluxo inclui divisão dos dados, treinamento, avaliação e
+comparação de métricas.
 
-- **CNN Própria** — arquitetura convolucional desenvolvida para este estudo.
-- **VGG16** — arquitetura pré-treinada usada na classificação das imagens.
-- **ResNet50** — arquitetura residual pré-treinada.
-- **EfficientNet** — arquitetura eficiente pré-treinada.
+**Metodologia:** 70% das imagens para treino e 30% para validação, com semente
+fixa. As métricas apresentadas são acurácia, precisão, recall e F1-score.
 
-Os scripts carregam as imagens de treino e separam automaticamente uma parte
-para validação. O treinamento salva os modelos e gráficos de histórico; a
-avaliação gera relatórios e matrizes de confusão; e a comparação consolida as
-métricas em uma tabela e um gráfico de ranking.
+**Tecnologias:** Python, TensorFlow/Keras, NumPy, pandas, scikit-learn e
+Matplotlib.
 
-## Obter o Repositório
+### Resultados experimentais
+
+O gráfico comparativo versionado apresenta os resultados no conjunto de
+validação de 8.268 imagens:
+
+| Arquitetura | Acurácia | Precisão | Recall | F1-score |
+|---|---:|---:|---:|---:|
+| CNN própria | 95,82% | 95,84% | 95,82% | 95,81% |
+| EfficientNet | 93,55% | 93,58% | 93,55% | 93,55% |
+| VGG16 | 93,01% | 93,18% | 93,01% | 93,00% |
+| ResNet50 | 63,93% | 65,50% | 63,93% | 63,00% |
+
+Estes são resultados experimentais do conjunto de validação, não uma nota ou
+avaliação acadêmica do TCC. O trabalho permanece em desenvolvimento e aguarda
+correção.
+
+[Ver gráfico comparativo](assets/images/resultados/grafico_comparativo_geral.png)
+· [CNN própria](assets/images/resultados/grafico_cnn_propria.png)
+· [EfficientNet](assets/images/resultados/grafico_efficientnet.png)
+· [ResNet50](assets/images/resultados/grafico_resnet50.png)
+· [VGG16](assets/images/resultados/grafico_vgg16.png)
+
+## Destaques Acadêmicos
+
+### Programação III
+
+Atividade de Programação III avaliada com **100/100 nas duas questões**,
+conforme a imagem compartilhada. Esta avaliação é independente do TCC.
+
+![Avaliação de Programação III com nota máxima](assets/images/notas/programacao-iii-nota-maxima.png)
+
+### Atividade Extensionista III
+
+Atividade Extensionista III avaliada com **100/100**. A professora registrou
+que o trabalho atendeu plenamente às premissas estabelecidas no manual. Esta
+avaliação também é independente do TCC.
+
+![Destaque da Atividade Extensionista III](assets/images/notas/atividade-extensionista-iii-nota-maxima.png)
+
+## Execução
+
+Os dados não estão incluídos no repositório. Baixe o conjunto
+[Cell Images for Detecting Malaria no Kaggle](https://www.kaggle.com/datasets/iarunava/cell-images-for-detecting-malaria/data)
+e coloque as pastas `Parasitized` e `Uninfected` em `dados/train/`.
+
+Crie um ambiente virtual, instale as dependências e execute os scripts na
+ordem indicada:
 
 ```bash
-git clone https://github.com/angelakretschmann/TCC-eng-software.git
-
-cd TCC-eng-software
+python -m venv .venv
+python -m pip install tensorflow keras matplotlib numpy pandas seaborn scikit-learn
+python src/dividir_dados.py
+python src/dividir_dados.py --executar
+python src/treinamento.py
+python src/avaliacao.py
+python src/comparar_modelos.py
 ```
 
-## Estrutura de Pastas Esperada
+O primeiro comando de divisão apenas simula as movimentações; o segundo aplica
+a divisão. Ative `.venv` antes de instalar e executar. Modelos, dataset e
+resultados gerados são locais e estão excluídos do Git.
 
-Clone o repositório e organize as imagens do dataset conforme a árvore abaixo.
-As pastas `Parasitized` e `Uninfected` devem estar diretamente dentro de
-`dados/train/`.
+## Estrutura do repositório
 
 ```text
-estudos-imagens-celulares/
-├── README.md
-├── .gitignore
-├── codigos/
-│   ├── treinamento.py
+.
+├── assets/
+│   └── images/
+│       ├── notas/
+│       └── resultados/
+├── src/
 │   ├── avaliacao.py
-│   └── comparar_modelos.py
-└── dados/
-    └── train/
-        ├── Parasitized/
-        │   ├── imagem_1.png
-        │   └── ...
-        └── Uninfected/
-            ├── imagem_1.png
-            └── ...
+│   ├── comparar_modelos.py
+│   ├── dividir_dados.py
+│   └── treinamento.py
+├── .gitignore
+└── README.md
 ```
 
-Os scripts localizam os dados com base no caminho dos próprios arquivos. Assim,
-podem ser executados a partir da raiz do repositório ou de outro diretório,
-desde que a estrutura acima seja mantida.
+Não há PDFs, relatórios acadêmicos ou outros documentos de TCC no workspace;
+por isso, nenhum link ou arquivo documental foi criado.
 
-## Download do Dataset
-
-As imagens não acompanham este repositório devido ao tamanho do dataset.
-Baixe-as na página oficial do Kaggle:
-
-[Cell Images for Detecting Malaria — Kaggle](https://www.kaggle.com/datasets/iarunava/cell-images-for-detecting-malaria/data)
-
-Depois de baixar e extrair o arquivo:
-
-1. Localize as pastas de classes `Parasitized` e `Uninfected` dentro do dataset.
-2. Copie **somente essas duas pastas** para `dados/train/`.
-3. Confirme que os caminhos ficaram `dados/train/Parasitized/` e
-   `dados/train/Uninfected/`, sem uma pasta intermediária extra.
-
-No Windows PowerShell, a pasta de destino pode ser criada com:
-
-```powershell
-New-Item -ItemType Directory -Force dados/train
-```
-
-Em macOS ou Linux:
-
-```bash
-mkdir -p dados/train
-```
-
-## Configuração do Ambiente e Instalação
-
-Abra um terminal na raiz do repositório. Recomenda-se usar uma versão do Python
-compatível com a versão do TensorFlow disponível para o seu sistema operacional.
-
-### Windows (PowerShell)
-
-Crie e ative um ambiente virtual:
-
-```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-```
-
-Se o PowerShell bloquear a ativação de scripts, consulte as instruções de
-execução de scripts da sua organização ou use o Prompt de Comando:
-
-```bat
-venv\Scripts\activate.bat
-```
-
-### macOS ou Linux
-
-Crie e ative um ambiente virtual:
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### Instalar dependências
-
-Com o ambiente virtual ativado, atualize o `pip` e instale as bibliotecas
-utilizadas pelos scripts:
-
-```bash
-python -m pip install --upgrade pip
-python -m pip install tensorflow keras matplotlib numpy pandas seaborn scikit-learn
-```
-
-## Passo a Passo para Execução
-
-Execute os comandos a seguir, na ordem indicada, a partir da raiz do
-repositório. Antes de iniciar, confirme que o ambiente virtual está ativado e
-que o dataset está em `dados/train/`.
-
-1. **Treinar os modelos em lote.** O script treina CNN Própria, VGG16,
-   ResNet50 e EfficientNet. Os modelos `.keras` e gráficos de histórico são
-   gravados em `codigos/`.
-
-   ```bash
-   python codigos/treinamento.py
-   ```
-
-2. **Avaliar os modelos salvos.** O script imprime os relatórios de avaliação
-   e grava as matrizes de confusão em `codigos/`.
-
-   ```bash
-   python codigos/avaliacao.py
-   ```
-
-3. **Comparar os resultados.** O script gera a tabela consolidada
-   `tabela_comparativa_modelos.csv` e o gráfico de ranking
-   `grafico_comparativo_geral.png`, também em `codigos/`.
-
-   ```bash
-   python codigos/comparar_modelos.py
-   ```
-
-O treinamento de redes neurais pode levar algum tempo e requer espaço livre em
-disco para os modelos e resultados. Os dados, modelos treinados e arquivos
-gerados estão listados no `.gitignore` e não são enviados ao GitHub.
-
-## Referências Bibliográficas
-
-As arquiteturas utilizadas neste estudo são fundamentadas em trabalhos
-acadêmicos que investigam profundidade, conexões residuais e escalabilidade
-eficiente em redes neurais convolucionais.
-
-### VGG16 — Very Deep Convolutional Networks for Large-Scale Image Recognition
-
-Empilha convoluções pequenas de 3 × 3 para investigar como o aumento da
-profundidade melhora o reconhecimento de imagens em larga escala.
-
-- **Autores:** Karen Simonyan e Andrew Zisserman (2014)
-- **Artigo original:** [Acessar no arXiv](https://arxiv.org/abs/1409.1556)
-
-### ResNet50 — Deep Residual Learning for Image Recognition
-
-Introduz conexões residuais, que facilitam o treinamento de redes profundas e
-ajudam a lidar com a degradação da acurácia à medida que a profundidade aumenta.
-
-- **Autores:** Kaiming He, Xiangyu Zhang, Shaoqing Ren e Jian Sun (CVPR 2016)
-- **Artigo original:** [Acessar no CVF Open Access](https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html)
-
-### EfficientNet — Rethinking Model Scaling for Convolutional Neural Networks
-
-Propõe o escalonamento composto, que ajusta de forma coordenada profundidade,
-largura e resolução para equilibrar desempenho e custo computacional.
-
-- **Autores:** Mingxing Tan e Quoc V. Le (ICML 2019)
-- **Artigo original:** [Acessar no PMLR](https://proceedings.mlr.press/v97/tan19a.html?ref=ji)
-
-
-## Autores
+## Autoria
 
 - Alejandro Carvalho
 - Ângela Kretschmann
 - Giliard Gomes Martins
 
-## Orientador
+**Orientador:** Prof. Gian Brustolin
 
-- Prof. Gian Brustolin
+## Referências
+
+- Simonyan, K.; Zisserman, A. *Very Deep Convolutional Networks for
+  Large-Scale Image Recognition* (2014). [Artigo](https://arxiv.org/abs/1409.1556)
+- He, K.; Zhang, X.; Ren, S.; Sun, J. *Deep Residual Learning for Image
+  Recognition* (CVPR 2016).
+  [Artigo](https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html)
+- Tan, M.; Le, Q. V. *Rethinking Model Scaling for Convolutional Neural
+  Networks* (ICML 2019). [Artigo](https://proceedings.mlr.press/v97/tan19a.html)

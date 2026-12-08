@@ -12,7 +12,9 @@ PASTA_VALIDACAO = os.path.join(BASE_DIR, '../dados/val')
 
 # -- CONFIGURAÇÕES --
 
-PASTA_MODELOS = BASE_DIR  # Pasta onde estão os arquivos .keras
+PASTA_MODELOS = os.path.join(BASE_DIR, '../models')
+PASTA_RESULTADOS = os.path.join(BASE_DIR, '../results')
+PASTA_GRAFICOS = os.path.join(BASE_DIR, '../assets/images/resultados')
 
 # Nome exibido no gráfico
 MODELOS = {
@@ -305,11 +307,13 @@ def main():
     print(df.round(2).to_string(index=False))
     print('=' * 75)
 
-    df.round(2).to_csv(os.path.join(BASE_DIR, ARQ_CSV), index=False)
+    os.makedirs(PASTA_RESULTADOS, exist_ok=True)
+    os.makedirs(PASTA_GRAFICOS, exist_ok=True)
+    df.round(2).to_csv(os.path.join(PASTA_RESULTADOS, ARQ_CSV), index=False)
     print(f"\n[arquivo] Tabela salva como '{ARQ_CSV}'")
 
     # 5) Gráfico
-    gerar_grafico(df, os.path.join(BASE_DIR, ARQ_GRAFICO))
+    gerar_grafico(df, os.path.join(PASTA_GRAFICOS, ARQ_GRAFICO))
     print(f"[arquivo] Gráfico salvo como '{ARQ_GRAFICO}'")
 
     plt.show()
