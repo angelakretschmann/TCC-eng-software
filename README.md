@@ -1,4 +1,4 @@
-# Detecção de malária em células sanguíneas com CNNs
+# Detecção de malária em células sanguíneas usando CNNs
 
 Portfólio acadêmico do Bacharelado em Engenharia de Software da UNINTER. O
 curso e o Trabalho de Conclusão de Curso (TCC) estão em andamento. O projeto
